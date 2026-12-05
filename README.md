@@ -384,8 +384,8 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].selling_point` | string |  |
 | `results[].stock_quantity` | integer |  |
 | `results[].purchase_status` | string |  |
-| `results[].reference_price` | object |  |
-| `results[].reference_price_display` | object |  |
+| `results[].reference_price` | null |  |
+| `results[].reference_price_display` | null |  |
 | `pagination` | object |  |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
