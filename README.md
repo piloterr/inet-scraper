@@ -15,8 +15,8 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Inet Product API](#inet-product-api) | `/v2/inet/product` | 1 | Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock. |
-| [Inet Search API](#inet-search-api) | `/v2/inet/search` | 1 | Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next page URL when more results exist. |
+| [Inet Product API](#inet-product-api) | `/v2/inet/product` | 100 | Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock. |
+| [Inet Search API](#inet-search-api) | `/v2/inet/search` | 100 | Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next page URL when more results exist. |
 
 ## Table of contents
 
@@ -49,7 +49,7 @@ pip install requests        # Python
 
 Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock.
 
-`GET | POST https://api.piloterr.com/v2/inet/product` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/inet/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -232,7 +232,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next page URL when more results exist.
 
-`GET | POST https://api.piloterr.com/v2/inet/search` · **1 credit per request** · [Full reference](https://app.piloterr.com/openapi)
+`GET | POST https://api.piloterr.com/v2/inet/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
 ### Request parameters
 
@@ -435,7 +435,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/inet/product` **1**, `/v2/inet/search` **1**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/inet/product` **100**, `/v2/inet/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
 
 ### What data does the Inet API return?
 
