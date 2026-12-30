@@ -14,7 +14,7 @@ public class ProductExample {
     }
 
     public static void main(String[] args) throws Exception {
-        String query = "query=" + enc("4306287. A search link returns 400.");
+        String query = "query=" + enc("4306208");
 
         HttpRequest request = HttpRequest.newBuilder()
             .uri(URI.create("https://api.piloterr.com/v2/inet/product?" + query))

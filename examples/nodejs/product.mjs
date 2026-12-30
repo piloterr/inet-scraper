@@ -2,7 +2,7 @@
 // Usage: PILOTERR_API_KEY=your-key node product.mjs
 
 const params = new URLSearchParams({
-  "query": "4306287. A search link returns 400.",
+  "query": "4306208",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/inet/product?${params}`, {

@@ -3,7 +3,7 @@
 // Usage: PILOTERR_API_KEY=your-key php product.php
 
 $params = http_build_query([
-    'query' => '4306287. A search link returns 400.',
+    'query' => '4306208',
 ]);
 
 $ch = curl_init('https://api.piloterr.com/v2/inet/product?' . $params);

@@ -5,4 +5,4 @@ set -euo pipefail
 
 curl -sS --fail-with-body -G "https://api.piloterr.com/v2/inet/product" \
   -H "x-api-key: ${PILOTERR_API_KEY}" \
-  --data-urlencode 'query=4306287. A search link returns 400.'
+  --data-urlencode query=4306208

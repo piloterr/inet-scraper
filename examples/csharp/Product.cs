@@ -10,7 +10,7 @@ using var http = new HttpClient { Timeout = TimeSpan.FromSeconds(120) };
 http.DefaultRequestHeaders.Add("x-api-key", apiKey);
 
 var query =
-    "query=" + Uri.EscapeDataString("4306287. A search link returns 400.");
+    "query=" + Uri.EscapeDataString("4306208");
 
 var response = await http.GetAsync("https://api.piloterr.com/v2/inet/product?" + query);
 var body = await response.Content.ReadAsStringAsync();

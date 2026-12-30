@@ -1,22 +1,22 @@
 <p align="center">
-  <a href="https://www.piloterr.com"><img src="images/banner.png" alt="Inet Scraper API by Piloterr – scrape Inet data as JSON" width="100%"></a>
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=inet-scraper"><img src="images/banner.png" alt="Inet Scraper API by Piloterr – scrape Inet data as JSON" width="100%"></a>
 </p>
 
 # Inet Scraper API
 
-[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Discord](https://img.shields.io/badge/Discord-Join%20the%20community-5865F2?logo=discord&logoColor=white)](https://discord.gg/CFj3ph8aHU) [![Get API key](https://img.shields.io/badge/Piloterr-Get%20a%20free%20API%20key-111827)](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=inet-scraper) [![API docs](https://img.shields.io/badge/Docs-OpenAPI-0EA5E9)](https://app.piloterr.com/openapi) [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
 
 The **Piloterr Inet Scraper API** lets you extract public data from Inet as **clean, structured JSON** — no proxies, headless browsers or HTML parsing to maintain. Endpoints available in production:
 
-- **Inet Product API** — Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock.
-- **Inet Search API** — Search Inet.se by keyword or category.
+- **Inet Product API** — Get an Inet product by article number or URL: price in Swedish kronor, stock, rating, description, images and technical specs.
+- **Inet Search API** — Search Inet, a Swedish electronics retailer, by keyword or category link: products, prices in kronor, stock, ratings and pagination.
 
 Use it for price monitoring, assortment tracking, competitor analysis, product research or catalog enrichment.
 
 | Endpoint | Path | Credits | What you get |
 |---|---|---|---|
-| [Inet Product API](#inet-product-api) | `/v2/inet/product` | 100 | Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock. |
-| [Inet Search API](#inet-search-api) | `/v2/inet/search` | 100 | Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next page URL when more results exist. |
+| [Inet Product API](#inet-product-api) | `/v2/inet/product` | 100 | Get an Inet product by article number or URL |
+| [Inet Search API](#inet-search-api) | `/v2/inet/search` | 100 | Search Inet, a Swedish electronics retailer, by keyword or category link |
 
 ## Table of contents
 
@@ -33,7 +33,7 @@ Use it for price monitoring, assortment tracking, competitor analysis, product r
 
 ## How it works
 
-1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com).
+1. **Create a free Piloterr account** and copy your API key from the [dashboard](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=inet-scraper).
 2. **Send a `GET` (or `POST`) request** to `https://api.piloterr.com/v2/...` with the header `x-api-key: YOUR_API_KEY`.
 3. **Receive structured JSON** — Piloterr handles rendering, proxies, retries and parsing.
 
@@ -47,7 +47,7 @@ pip install requests        # Python
 
 ## Inet Product API
 
-Read one Inet.se product by article number or URL, including SEK price, specs, and warehouse stock.
+Get an Inet product by article number or URL: price in Swedish kronor, stock, rating, description, images and technical specs.
 
 `GET | POST https://api.piloterr.com/v2/inet/product` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -55,8 +55,8 @@ Read one Inet.se product by article number or URL, including SEK price, specs, a
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | Article number or product URL. Example: 4306287. A search link returns 400. |
-| `return_page_source` | boolean | — | Set to true to get the raw HTML in result. |
+| `query` | string | ✅ | Inet article number or product URL. A search link returns 400. |
+| `return_page_source` | boolean | — | Set to true to get the raw HTML of the page in result instead of parsed data. |
 
 ### Python example
 
@@ -69,7 +69,7 @@ response = requests.get(
     "https://api.piloterr.com/v2/inet/product",
     headers={"x-api-key": os.environ["PILOTERR_API_KEY"]},
     params={
-        "query": "4306287. A search link returns 400.",
+        "query": "4306208",
     },
     timeout=120,
 )
@@ -111,12 +111,12 @@ type InetProduct = {
   selling_point?: string;
   stock_quantity?: number;
   purchase_status?: string;
-  reference_price?: unknown;
+  reference_price?: number;
   reference_price_display?: unknown;
 };
 
 const params = new URLSearchParams({
-  "query": "4306287. A search link returns 400.",
+  "query": "4306208",
 });
 
 const response = await fetch(`https://api.piloterr.com/v2/inet/product?${params}`, {
@@ -137,7 +137,7 @@ POST https://api.piloterr.com/v2/inet/product
 x-api-key: YOUR_API_KEY
 Content-Type: application/json
 
-{"query": "4306287. A search link returns 400."}
+{"query": "4306208"}
 ```
 </details>
 
@@ -147,51 +147,51 @@ Example response from the API reference, abridged — real values depend on the 
 
 ```json
 {
-  "sku": "MZ-V9V1T0BW",
-  "url": "https://www.inet.se/produkt/4306287/samsung-990-m-2-nvme-ssd-1tb",
-  "brand": "Samsung",
-  "price": 2590,
+  "sku": "CT2000X10SSD9",
+  "url": "https://www.inet.se/produkt/4306208/crucial-x10-portable-ssd-2tb",
+  "brand": "Crucial",
+  "price": 2999,
   "specs": [
     {
-      "name": "Minnestyp",
-      "value": "Samsung V-NAND"
+      "name": "Storlek",
+      "value": "2 TB"
     },
     {
-      "name": "Kontroller",
-      "value": "Samsung in-house Controller"
+      "name": "Hårddisktyp",
+      "value": "SSD"
     }
   ],
-  "title": "Samsung 990 M.2 NVMe SSD 1TB",
+  "title": "Crucial X10 Portable SSD 2TB",
   "images": [
-    "https://cdn.inet.se/product/1600x900/4306287_1mqir6.png",
-    "https://cdn.inet.se/product/1600x900/4306287_fhbdom.png"
+    "https://cdn.inet.se/product/1600x900/4306208_hirbw9.png",
+    "https://cdn.inet.se/product/86x86/4306208_hirbw9.jpg"
   ],
-  "rating": 4,
-  "category": "Datorkomponenter > Hårddisk SSD > M.2 > PCIe Gen 4 > Samsung",
+  "rating": 4.8,
+  "category": "Extern Lagring > Ext. Lagring Portabel > SSD > Crucial",
   "currency": "SEK",
   "in_stock": true,
-  "image_url": "https://cdn.inet.se/product/1600x900/4306287_1mqir6.png",
+  "image_url": "https://cdn.inet.se/product/1600x900/4306208_hirbw9.png",
   "highlights": [
-    "Formfaktor: M.2",
-    "PCIe Gen4 x4 NVMe 2.0"
+    "Storlek: 2 TB",
+    "Tillverkarens garanti: 3 år"
   ],
   "is_bargain": false,
-  "product_id": "4306287",
+  "product_id": "4306208",
   "breadcrumbs": [
     {
-      "url": "https://www.inet.se/kategori/31/datorkomponenter",
-      "title": "Datorkomponenter"
+      "url": "https://www.inet.se/kategori/108/extern-lagring",
+      "title": "Extern Lagring"
     },
     {
-      "url": "https://www.inet.se/kategori/591/harddisk-ssd",
-      "title": "Hårddisk SSD"
+      "url": "https://www.inet.se/kategori/111/ext-lagring-portabel",
+      "title": "Ext. Lagring Portabel"
     }
   ],
-  "description": "Samsung 990 är en PCIe 4.0 NVMe SSD som kombinerar höga överförings­hastigheter med energieffektiv drift och generös lagringskapacitet. M…",
-  "review_count": 1,
-  "price_display": "2 590 kr",
-  "selling_point": "Hög prestanda med låg energiförbrukning",
-  "stock_quantity": 52,
+  "description": "Snabb och tålig lagring för allt du älskar. Crucial X10 Portable SSD erbjuder upp till 2 100 MB/s läshastighet, IP65-klassat skydd mot da…",
+  "review_count": 5,
+  "price_display": "2 999 kr",
+  "selling_point": "Snabb och pålitlig",
+  "stock_quantity": 68,
   "purchase_status": "Purchasable",
   "reference_price": null,
   "reference_price_display": null
@@ -202,35 +202,35 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `sku` | string |  |
-| `url` | string |  |
-| `brand` | string |  |
-| `price` | integer |  |
-| `specs[]` | object[] |  |
+| `sku` | string | Part number of the product. |
+| `url` | string | URL of the product page. |
+| `brand` | string | Manufacturer name. |
+| `price` | integer | Current price in kronor. |
+| `specs[]` | object[] | Technical data as name and value pairs. |
 | `specs[].name` | string |  |
 | `specs[].value` | string |  |
-| `title` | string |  |
-| `images` | string[] |  |
-| `rating` | integer |  |
-| `category` | string |  |
-| `currency` | string |  |
-| `in_stock` | boolean |  |
-| `image_url` | string |  |
-| `highlights` | string[] |  |
-| `is_bargain` | boolean |  |
-| `product_id` | string |  |
-| `breadcrumbs[]` | object[] |  |
+| `title` | string | Product name. |
+| `images` | string[] | Image URLs of the product. |
+| `rating` | number | Average review score. |
+| `category` | string | Category path as one string. |
+| `currency` | string | Currency code, SEK. |
+| `in_stock` | boolean | True when at least one unit is in stock. |
+| `image_url` | string | Main image URL. |
+| `highlights` | string[] | Key points shown on the product. |
+| `is_bargain` | boolean | True when Inet flags the item as a bargain. |
+| `product_id` | string | Inet article number. |
+| `breadcrumbs[]` | object[] | Category path as title and url pairs. |
 | `breadcrumbs[].url` | string |  |
 | `breadcrumbs[].title` | string |  |
-| `description` | string |  |
-| `review_count` | integer |  |
-| `price_display` | string |  |
-| `selling_point` | string |  |
-| `stock_quantity` | integer |  |
+| `description` | string | Product text in Swedish, may contain br tags. |
+| `review_count` | integer | Number of reviews. |
+| `price_display` | string | Price formatted with kr. |
+| `selling_point` | string | Short sales line in Swedish. |
+| `stock_quantity` | integer | Units in stock, added up over the warehouses. |
 
 ## Inet Search API
 
-Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next page URL when more results exist.
+Search Inet, a Swedish electronics retailer, by keyword or category link: products, prices in kronor, stock, ratings and pagination.
 
 `GET | POST https://api.piloterr.com/v2/inet/search` · **100 credits per request** · [Full reference](https://app.piloterr.com/openapi)
 
@@ -238,9 +238,9 @@ Search Inet.se by keyword or category. Prices are inc-VAT SEK, with the next pag
 
 | Parameter | Type | Required | Description |
 |---|---|---|---|
-| `query` | string | ✅ | What to look for. A word such as ssd, or an Inet search or category link. A product link returns 400. |
-| `page` | number | — | Page number, starting at 1. Page 2 uses page=2. |
-| `return_page_source` | boolean | — | Set to true to get the raw HTML in result. |
+| `query` | string | ✅ | A keyword, or an inet.se search or category link. A product link returns 400. |
+| `page` | number | — | Results page number, starting at 1. |
+| `return_page_source` | boolean | — | Set to true to get the raw HTML of the page in result instead of parsed data. |
 
 ### Python example
 
@@ -344,10 +344,30 @@ Example response from the API reference, abridged — real values depend on the 
       ],
       "is_bargain": false,
       "product_id": "4306208",
-      "review_count": 4,
+      "review_count": 5,
       "price_display": "2 999 kr",
       "selling_point": "Snabb och pålitlig",
-      "stock_quantity": 59,
+      "stock_quantity": 68,
+      "purchase_status": "Purchasable",
+      "reference_price": null,
+      "reference_price_display": null
+    },
+    {
+      "url": "https://www.inet.se/produkt/5414467/ubiquiti-monteringsram-for-nvme-ssd",
+      "brand": "Ubiquiti",
+      "price": 299,
+      "title": "Ubiquiti Monteringsram för NVMe SSD",
+      "rating": 4,
+      "currency": "SEK",
+      "in_stock": true,
+      "image_url": "https://cdn.inet.se/product/86x86/5414467_0.jpg",
+      "highlights": [],
+      "is_bargain": false,
+      "product_id": "5414467",
+      "review_count": 3,
+      "price_display": "299 kr",
+      "selling_point": "Monteringsram för SSD",
+      "stock_quantity": 44,
       "purchase_status": "Purchasable",
       "reference_price": null,
       "reference_price_display": null
@@ -358,7 +378,7 @@ Example response from the API reference, abridged — real values depend on the 
     "page": 1,
     "per_page": 60,
     "total_pages": 7,
-    "total_results": 381
+    "total_results": 391
   }
 }
 ```
@@ -367,7 +387,7 @@ Example response from the API reference, abridged — real values depend on the 
 
 | Field | Type | Description |
 |---|---|---|
-| `results[]` | object[] |  |
+| `results[]` | object[] | Product cards: product_id, title, url, brand, image_url, price, reference_price, currency, stock, rating, review_count, is_bargain, purchase_status, selling_poi |
 | `results[].url` | string |  |
 | `results[].brand` | string |  |
 | `results[].price` | integer |  |
@@ -386,7 +406,7 @@ Example response from the API reference, abridged — real values depend on the 
 | `results[].purchase_status` | string |  |
 | `results[].reference_price` | null |  |
 | `results[].reference_price_display` | null |  |
-| `pagination` | object |  |
+| `pagination` | object | page, per_page, total_results, total_pages and next, the URL of the following page or null. |
 | `pagination.next` | string |  |
 | `pagination.page` | integer |  |
 | `pagination.per_page` | integer |  |
@@ -420,7 +440,7 @@ Ready-to-run examples live in the [`examples/`](examples) folder. Each one reads
 - **No infrastructure** — no proxies, headless browsers or CAPTCHA solving to run yourself.
 - **Structured JSON** — stable, documented fields instead of brittle HTML selectors.
 - **Pay per request** — transparent credit cost per endpoint, failed requests are retried for you.
-- **One API key, hundreds of sources** — Inet plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library).
+- **One API key, hundreds of sources** — Inet plus many other e-commerce, search and company data endpoints in the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=inet-scraper).
 - **Any language** — plain HTTPS + JSON, with examples for Python, TypeScript, cURL, PHP, C#, Go, Java, Ruby and Node.js.
 - **Run it over a list** — [Piloterr Dataflow](https://github.com/piloterr/dataflow) calls this API for every row of a CSV or a list, once or on a schedule, and returns the results as a file, an alert or a webhook.
 
@@ -436,7 +456,7 @@ No. Piloterr handles rendering, proxy rotation and retries on its side. You only
 
 ### How much does a request cost?
 
-Credits per call: `/v2/inet/product` **100**, `/v2/inet/search` **100**. See the [Piloterr website](https://www.piloterr.com) for plans.
+Credits per call: `/v2/inet/product` **100**, `/v2/inet/search` **100**. See the [Piloterr website](https://www.piloterr.com?utm_source=github&utm_medium=referral&utm_campaign=inet-scraper) for plans.
 
 ### What data does the Inet API return?
 
@@ -483,20 +503,20 @@ Use Piloterr from your own language with a typed client:
 ## Support
 
 - 💬 Join the [Piloterr Discord](https://discord.gg/CFj3ph8aHU) to ask questions and share what you build.
-- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library).
-- 🔑 [Get your API key](https://app.piloterr.com).
+- 📚 Browse the [API reference (OpenAPI)](https://app.piloterr.com/openapi) and the [Piloterr library](https://www.piloterr.com/library?utm_source=github&utm_medium=referral&utm_campaign=inet-scraper).
+- 🔑 [Get your API key](https://app.piloterr.com/register?utm_source=github&utm_medium=referral&utm_campaign=inet-scraper).
 
 ---
 
 <p align="center">
-  <a href="https://www.piloterr.com">
+  <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=inet-scraper">
     <picture>
       <source media="(prefers-color-scheme: dark)" srcset="images/logo-dark.svg">
       <img src="images/logo.svg" alt="Piloterr" height="32">
     </picture>
   </a>
   <br>
-  <sub>Built by <a href="https://www.piloterr.com">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
+  <sub>Built by <a href="https://www.piloterr.com?utm_source=github&amp;utm_medium=referral&amp;utm_campaign=inet-scraper">Piloterr</a> — web scraping APIs for e-commerce, search, real estate and more, one API key.</sub>
 </p>
 
 <sub>Inet is a trademark of its respective owner. This repository is not affiliated with or endorsed by Inet. Examples are released under the MIT license.</sub>
